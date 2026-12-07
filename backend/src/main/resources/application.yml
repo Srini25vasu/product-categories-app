@@ -1,0 +1,49 @@
+server:
+  port: 9080
+spring:
+  application:
+    name: catalog
+
+  datasource:
+    url: jdbc:h2:mem:catalog;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    # Schema lives in db/migration; db/seed adds demo data and is excluded in tests.
+    locations: classpath:db/migration,classpath:db/seed
+  h2:
+    console:
+      enabled: true
+  http:
+    clients:
+      connect-timeout: 3s
+      read-timeout: 5s
+
+springdoc:
+  # Error responses are documented per operation instead of adding every handler to every operation.
+  override-with-generic-response: false
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+catalog:
+  exchange:
+    # "frankfurter" (keyless, ECB rates) or "fixer" (requires FIXER_API_KEY).
+    provider: ${EXCHANGE_PROVIDER:frankfurter}
+    frankfurter:
+      base-url: https://api.frankfurter.dev/v1
+    fixer:
+      # The Fixer free plan only supports plain HTTP and EUR as the base currency.
+      base-url: http://data.fixer.io/api
+      api-key: ${FIXER_API_KEY:}

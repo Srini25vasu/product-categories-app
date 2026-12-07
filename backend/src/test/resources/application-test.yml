@@ -1,0 +1,4 @@
+spring:
+  flyway:
+    # Schema only, without demo data.
+    locations: classpath:db/migration
