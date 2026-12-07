@@ -1,0 +1,7 @@
+{
+  "/api/v1/": {
+    "target": "http://localhost:9080",
+    "changeOrigin": true,
+    "secure": false
+  }
+}
