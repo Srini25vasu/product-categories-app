@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      # "frankfurter" works without an API key; set to "fixer" and provide FIXER_API_KEY to use Fixer.
+      EXCHANGE_PROVIDER: ${EXCHANGE_PROVIDER:-frankfurter}
+      FIXER_API_KEY: ${FIXER_API_KEY:-}
+    ports:
+      - "9080:9080"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:80"

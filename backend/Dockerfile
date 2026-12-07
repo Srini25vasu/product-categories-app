@@ -11,5 +11,5 @@ RUN groupadd --system app && useradd --system --gid app app
 WORKDIR /app
 COPY --from=build /workspace/target/catalog-*.jar app.jar
 USER app
-EXPOSE 8080
+EXPOSE 9080
 ENTRYPOINT ["java", "-jar", "app.jar"]
