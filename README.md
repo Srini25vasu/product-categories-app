@@ -1,6 +1,6 @@
 # Product Catalog
 
-A self-contained service for managing products and a category tree, with a React UI that shows each
+A self-contained service for managing products and a categories, with a React UI that shows each
 product within its category tree. Product prices can be entered in any supported currency and are
 converted to EUR through an open exchange-rate API.
 
@@ -67,36 +67,34 @@ recalculated only when a product's amount or currency changes, not on every edit
 
 | Method | Path                         | Description                                             |
 | ------ | ---------------------------- | ------------------------------------------------------- |
-| GET    | `/api/categories`            | All categories (flat)                                   |
-| GET    | `/api/categories/tree`       | The whole category tree                                 |
-| GET    | `/api/categories/{id}`       | One category                                            |
-| GET    | `/api/categories/{id}/path`  | Path from the root down to the category                 |
-| POST   | `/api/categories`            | Create (`parentId` null → root category)                |
-| PUT    | `/api/categories/{id}`       | Rename and/or move to another parent                    |
-| DELETE | `/api/categories/{id}`       | Delete an empty category                                |
-| GET    | `/api/products`              | List; `?categoryId=` filters (incl. subcategories by default) |
-| GET    | `/api/products/{id}`         | One product                                             |
-| POST   | `/api/products`              | Create; non-EUR prices are converted                    |
-| PUT    | `/api/products/{id}`         | Update                                                  |
-| DELETE | `/api/products/{id}`         | Delete                                                  |
-| GET    | `/api/currencies`            | Currencies accepted for prices                          |
+| GET    | `/api/v1/categories`            | All categories (flat)                                   |
+| GET    | `/api/v1/categories/tree`       | The whole category tree                                 |
+| GET    | `/api/v1/categories/{id}`       | One category                                            |
+| GET    | `/api/v1/categories/{id}/path`  | Path from the root down to the category                 |
+| POST   | `/api/v1/categories`            | Create (`parentId` null → root category)                |
+| PUT    | `/api/v1/categories/{id}`       | Rename and/or move to another parent                    |
+| DELETE | `/api/v1/categories/{id}`       | Delete an empty category                                |
+| GET    | `/api/v1/products`              | List; `?categoryId=` filters (incl. subcategories by default) |
+| GET    | `/api/v1/products/{id}`         | One product                                             |
+| POST   | `/api/v1/products`              | Create; non-EUR prices are converted                    |
+| PUT    | `/api/v1/products/{id}`         | Update                                                  |
+| DELETE | `/api/v1/products/{id}`         | Delete                                                  |
+| GET    | `/api/v1/currencies`            | Currencies accepted for prices                          |
 
-Errors are returned as [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details;
+Errors are returned as  problem details;
 validation errors include an `errors` map of field → message.
 
 ## Backend design
 
 ### High-level design
 
-![Backend high-level design](docs/images/backend-hld.jpg)
-
 The code is packaged by feature (`category`, `product`, `exchange`, `common`). Within each feature it follows the usual three layers:
 
 | Layer | Components | Responsibility |
 | ----- | ---------- | -------------- |
-| API | `*Controller`, `ApiExceptionHandler`, springdoc | HTTP mapping, Bean Validation of request DTOs, OpenAPI docs, exceptions → RFC 9457 problem details |
+| API | `*Controller`, `ApiExceptionHandler`, springdoc | HTTP mapping, Bean Validation of request DTOs, OpenAPI docs, exceptions → problem details |
 | Service | `CategoryService`, `ProductService`, `PriceCalculator` | Business rules and transaction boundaries; entities never leave this layer, only DTOs do |
-| Persistence | `CategoryRepository`, `ProductRepository`, Flyway | Spring Data JPA over H2; tree queries as recursive CTEs; schema owned by migrations (`ddl-auto=validate`) |
+| Persistence | `CategoryRepository`, `ProductRepository`, Flyway | Spring Data JPA over H2;  schema owned by migrations (`ddl-auto=validate`) |
 | Integration | `ExchangeRateProvider` + Frankfurter / Fixer | The only code that talks to an external API. Exactly one implementation is active, picked by `EXCHANGE_PROVIDER` |
 
 Dependencies point one way: controllers → services → repositories / provider. `ProductService`
@@ -138,7 +136,7 @@ category appears on that path, the move would create a cycle and is rejected wit
 
 - **Category tree as an adjacency list.** Each category has a nullable `parent_id`. The full path
   of a category (`/categories/{id}/path`) and the subtree used to filter products are resolved in a
-  single query each with a recursive CTE, so the stated future requirement (full category path) is
+  single query, so the stated future requirement (full category path) is
   already supported without denormalised data that would need to be kept in sync on moves.
 - **Safe deletes.** Deleting a category that still has subcategories or products is rejected
   (409) instead of cascading, so products are never removed as a side effect.
