@@ -1,0 +1,10 @@
+# Normalize line endings so shell scripts keep LF regardless of the
+# checking-out machine's core.autocrlf setting. Without this, Windows
+# clones can rewrite mvnw's shebang to "#!/bin/sh\r", which breaks it
+# inside Linux-based Docker builds ("./mvnw: not found").
+* text=auto eol=lf
+
+*.sh text eol=lf
+mvnw text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
