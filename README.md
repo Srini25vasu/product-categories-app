@@ -108,24 +108,21 @@ one place.
 **Classes.** Each controller has one service. Entities (`Category`, `Product` with its embedded
 `Price`) are mapped to request/response DTOs by `toResponse()` extension functions.
 
-![Backend class diagram](docs/images/backend-lld-classes.jpg)
 
 **Data model.** `category.parent_id` makes categories a tree (an adjacency list). A product stores
 its price as entered, the EUR amount, and the rate and rate date used to convert it. Both foreign keys
 are indexed, for the tree walks and for the "category has products" check.
 
-![Entity-relationship diagram](docs/images/backend-lld-er.jpg)
 
 **Creating a product with a foreign-currency price.** The rate is fetched inside the create
 transaction. Provider errors become 400 (unknown currency) or 503 (API unavailable) responses
 before anything is written.
 
-![Create product sequence](docs/images/backend-lld-create-product.jpg)
 
 **Moving a category.** One recursive query returns the new parent's path to the root. If the
 category appears on that path, the move would create a cycle and is rejected with 409.
 
-![Move category sequence](docs/images/backend-lld-move-category.jpg)
+
 
 **Error mapping**
 
