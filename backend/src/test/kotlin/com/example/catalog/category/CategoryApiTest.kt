@@ -109,7 +109,7 @@ class CategoryApiTest(
 
         mockMvc.delete("/api/v1/categories/$electronics").andExpect {
             status { isConflict() }
-            jsonPath("$.message") { value("Category $electronics has subcategories; delete or move them first") }
+            jsonPath("$.detail") { value("Category $electronics has subcategories; delete or move them first") }
         }
         mockMvc.delete("/api/v1/categories/$phones").andExpect { status { isConflict() } }
     }
@@ -142,7 +142,7 @@ class CategoryApiTest(
                 content = """{"name":"Orphan","parentId":999999}"""
             }.andExpect {
                 status { isNotFound() }
-                jsonPath("$.message") { value("Category 999999 not found") }
+                jsonPath("$.detail") { value("Category 999999 not found") }
             }
     }
 }

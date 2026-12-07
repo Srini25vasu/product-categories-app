@@ -9,6 +9,7 @@ import com.example.catalog.category.repository.CategoryRepository
 import com.example.catalog.common.ConflictException
 import com.example.catalog.common.NotFoundException
 import com.example.catalog.product.repository.ProductRepository
+import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.data.domain.Sort
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
@@ -97,7 +98,12 @@ class CategoryService(
         if (products.existsByCategoryId(id)) {
             throw ConflictException("Category $id still contains products; delete or move them first")
         }
-        categories.delete(category)
+        try {
+            categories.delete(category)
+            categories.flush()
+        } catch (_: DataIntegrityViolationException) {
+            throw ConflictException("Category $id is no longer empty; delete or move dependents first")
+        }
     }
 
     /** Loads a category entity by id, or throws [NotFoundException]. */

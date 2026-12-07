@@ -14,7 +14,7 @@ data class CurrencyResponse(
 )
 
 @RestController
-@RequestMapping("/api/currencies")
+@RequestMapping("/api/v1/currencies")
 @Tag(name = "Currencies", description = "Currencies accepted for product prices")
 class CurrencyController(
     private val exchangeRates: ExchangeRateProvider,

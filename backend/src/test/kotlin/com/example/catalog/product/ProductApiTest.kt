@@ -69,7 +69,7 @@ class ProductApiTest(
                 content = productJson(categoryId = laptops, currency = "XYZ")
             }.andExpect {
                 status { isBadRequest() }
-                jsonPath("$.message") { value("Currency 'XYZ' is not supported") }
+                jsonPath("$.detail") { value("Currency 'XYZ' is not supported") }
             }
     }
 
@@ -164,7 +164,7 @@ class ProductApiTest(
         mockMvc.delete("/api/v1/products/$id").andExpect { status { isNoContent() } }
         mockMvc.get("/api/v1/products/$id").andExpect {
             status { isNotFound() }
-            jsonPath("$.message") { value("Product $id not found") }
+            jsonPath("$.detail") { value("Product $id not found") }
         }
     }
 
