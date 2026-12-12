@@ -1,5 +1,6 @@
 package com.example.catalog.adapter.`in`.web
 
+import com.example.catalog.adapter.`in`.web.api.CategoryApi
 import com.example.catalog.adapter.`in`.web.dto.CategoryRequest
 import com.example.catalog.adapter.`in`.web.dto.CategoryResponse
 import com.example.catalog.adapter.`in`.web.dto.CategoryTreeNode
@@ -26,40 +27,21 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 @Tag(name = "Categories", description = "Manage the category tree")
 class CategoryController(
     private val categoryService: CategoryServiceImpl,
-) {
-    @GetMapping
-    @Operation(summary = "List all categories as a flat list, sorted by name")
-    fun findAll(): List<CategoryResponse> = categoryService.findAll()
+): CategoryApi {
 
-    @GetMapping("/tree")
-    @Operation(summary = "Get the full category tree", description = "Root categories with nested subcategories.")
-    fun getTree(): List<CategoryTreeNode> = categoryService.getTree()
+    override fun findAll(): List<CategoryResponse> = categoryService.findAll()
 
-    @GetMapping("/{id}")
-    @Operation(summary = "Get a category")
-    @ApiResponse(responseCode = "200", description = "Category found")
-    @ApiResponse(responseCode = "404", description = "Category not found")
-    fun findById(
+    override fun getTree(): List<CategoryTreeNode> = categoryService.getTree()
+
+    override fun findById(
       @PathVariable id: Long,
     ): CategoryResponse = categoryService.findById(id)
 
-    @GetMapping("/{id}/path")
-    @Operation(
-        summary = "Get the full path of a category",
-        description = "The categories from the root down to and including the requested category.",
-    )
-    @ApiResponse(responseCode = "200", description = "Path found")
-    @ApiResponse(responseCode = "404", description = "Category not found")
-    fun getPath(
+    override fun getPath(
       @PathVariable id: Long,
     ): List<CategoryResponse> = categoryService.getPath(id)
 
-    @PostMapping
-    @Operation(summary = "Create a category")
-    @ApiResponse(responseCode = "201", description = "Category created")
-    @ApiResponse(responseCode = "400", description = "Invalid request")
-    @ApiResponse(responseCode = "404", description = "Parent category not found")
-    fun create(
+    override fun create(
       @Valid @RequestBody request: CategoryRequest,
     ): ResponseEntity<CategoryResponse> {
         val created = categoryService.create(request)
@@ -72,27 +54,12 @@ class CategoryController(
         return ResponseEntity.created(location).body(created)
     }
 
-    @PutMapping("/{id}")
-    @Operation(summary = "Rename a category or move it to another parent")
-    @ApiResponse(responseCode = "200", description = "Category updated")
-    @ApiResponse(responseCode = "400", description = "Invalid request")
-    @ApiResponse(responseCode = "404", description = "Category or parent category not found")
-    @ApiResponse(
-        responseCode = "409",
-        description = "The new parent is the category itself or one of its subcategories",
-    )
-    fun update(
+    override fun update(
       @PathVariable id: Long,
       @Valid @RequestBody request: CategoryRequest,
     ): CategoryResponse = categoryService.update(id, request)
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete an empty category", description = "Fails if it has subcategories or products.")
-    @ApiResponse(responseCode = "204", description = "Category deleted")
-    @ApiResponse(responseCode = "404", description = "Category not found")
-    @ApiResponse(responseCode = "409", description = "Category has subcategories or products")
-    fun delete(
+    override fun delete(
       @PathVariable id: Long,
     ) = categoryService.delete(id)
 }

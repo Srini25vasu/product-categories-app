@@ -1,5 +1,6 @@
 package com.example.catalog.adapter.`in`.web
 
+import com.example.catalog.adapter.`in`.web.api.ProductApi
 import com.example.catalog.adapter.`in`.web.dto.ProductRequest
 import com.example.catalog.adapter.`in`.web.dto.ProductResponse
 import com.example.catalog.application.domain.service.ProductServiceImpl
@@ -27,12 +28,9 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 @Tag(name = "Products", description = "Manage products; prices in other currencies are converted to EUR")
 class ProductController(
     private val productService: ProductServiceImpl,
-) {
-    @GetMapping
-    @Operation(summary = "List products, sorted by name")
-    @ApiResponse(responseCode = "200", description = "Matching products")
-    @ApiResponse(responseCode = "404", description = "Category not found")
-    fun findAll(
+): ProductApi {
+
+    override fun findAll(
         @Parameter(description = "Only return products in this category")
         @RequestParam(required = false)
         categoryId: Long?,
@@ -41,24 +39,11 @@ class ProductController(
         includeSubcategories: Boolean,
     ): List<ProductResponse> = productService.findAll(categoryId, includeSubcategories)
 
-    @GetMapping("/{id}")
-    @Operation(summary = "Get a product")
-    @ApiResponse(responseCode = "200", description = "Product found")
-    @ApiResponse(responseCode = "404", description = "Product not found")
-    fun findById(
+    override fun findById(
       @PathVariable id: Long,
     ): ProductResponse = productService.findById(id)
 
-    @PostMapping
-    @Operation(
-        summary = "Create a product",
-        description = "Non-EUR prices are converted with the latest exchange rate, which is stored with the product.",
-    )
-    @ApiResponse(responseCode = "201", description = "Product created")
-    @ApiResponse(responseCode = "400", description = "Invalid request or unsupported currency")
-    @ApiResponse(responseCode = "404", description = "Category not found")
-    @ApiResponse(responseCode = "503", description = "The exchange rate provider is unavailable")
-    fun create(
+    override fun create(
       @Valid @RequestBody request: ProductRequest,
     ): ResponseEntity<ProductResponse> {
         val created = productService.create(request)
@@ -71,26 +56,12 @@ class ProductController(
         return ResponseEntity.created(location).body(created)
     }
 
-    @PutMapping("/{id}")
-    @Operation(
-        summary = "Update a product",
-        description = "The EUR price is only recalculated if the amount or currency changed.",
-    )
-    @ApiResponse(responseCode = "200", description = "Product updated")
-    @ApiResponse(responseCode = "400", description = "Invalid request or unsupported currency")
-    @ApiResponse(responseCode = "404", description = "Product or category not found")
-    @ApiResponse(responseCode = "503", description = "The exchange rate provider is unavailable")
-    fun update(
+    override fun update(
       @PathVariable id: Long,
       @Valid @RequestBody request: ProductRequest,
     ): ProductResponse = productService.update(id, request)
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete a product")
-    @ApiResponse(responseCode = "204", description = "Product deleted")
-    @ApiResponse(responseCode = "404", description = "Product not found")
-    fun delete(
+    override fun delete(
       @PathVariable id: Long,
     ) = productService.delete(id)
 }

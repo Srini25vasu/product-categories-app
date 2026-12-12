@@ -1,5 +1,6 @@
 package com.example.catalog.adapter.`in`.web
 
+import com.example.catalog.adapter.`in`.web.api.CurrencyApi
 import com.example.catalog.application.domain.service.ExchangeRateProvider
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
@@ -18,12 +19,8 @@ data class CurrencyResponse(
 @Tag(name = "Currencies", description = "Currencies accepted for product prices")
 class CurrencyController(
     private val exchangeRates: ExchangeRateProvider,
-) {
-    @GetMapping
-    @Operation(summary = "List the currencies product prices can be given in, sorted by code")
-    @ApiResponse(responseCode = "200", description = "Supported currencies")
-    @ApiResponse(responseCode = "503", description = "The exchange rate provider is unavailable")
-    fun findAll(): List<CurrencyResponse> =
+): CurrencyApi {
+    override fun findAll(): List<CurrencyResponse> =
         exchangeRates
             .supportedCurrencies()
             .map { (code, name) -> CurrencyResponse(code, name) }
