@@ -1,6 +1,6 @@
-package com.example.catalog.adapter.`in`.web.api
+package com.example.catalog.adapter.inbound.web.api
 
-import com.example.catalog.adapter.`in`.web.CurrencyResponse
+import com.example.catalog.adapter.inbound.web.CurrencyResponse
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import org.springframework.web.bind.annotation.GetMapping

@@ -1,7 +1,7 @@
-package com.example.catalog.adapter.`in`.web.api
+package com.example.catalog.adapter.inbound.web.api
 
-import com.example.catalog.adapter.`in`.web.dto.ProductRequest
-import com.example.catalog.adapter.`in`.web.dto.ProductResponse
+import com.example.catalog.adapter.inbound.web.dto.ProductRequest
+import com.example.catalog.adapter.inbound.web.dto.ProductResponse
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import io.swagger.v3.oas.annotations.responses.ApiResponse

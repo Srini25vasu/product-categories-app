@@ -1,4 +1,4 @@
-package com.example.catalog.adapter.out.persistence.repository
+package com.example.catalog.adapter.outbound.persistence.repository
 
 import com.example.catalog.application.domain.model.Category
 import org.springframework.data.jpa.repository.JpaRepository

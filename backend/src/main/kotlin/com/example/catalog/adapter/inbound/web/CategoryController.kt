@@ -1,24 +1,16 @@
-package com.example.catalog.adapter.`in`.web
+package com.example.catalog.adapter.inbound.web
 
-import com.example.catalog.adapter.`in`.web.api.CategoryApi
-import com.example.catalog.adapter.`in`.web.dto.CategoryRequest
-import com.example.catalog.adapter.`in`.web.dto.CategoryResponse
-import com.example.catalog.adapter.`in`.web.dto.CategoryTreeNode
+import com.example.catalog.adapter.inbound.web.api.CategoryApi
+import com.example.catalog.adapter.inbound.web.dto.CategoryRequest
+import com.example.catalog.adapter.inbound.web.dto.CategoryResponse
+import com.example.catalog.adapter.inbound.web.dto.CategoryTreeNode
 import com.example.catalog.application.domain.service.CategoryServiceImpl
-import io.swagger.v3.oas.annotations.Operation
-import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.validation.Valid
-import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
-import org.springframework.web.bind.annotation.DeleteMapping
-import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 
@@ -27,7 +19,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 @Tag(name = "Categories", description = "Manage the category tree")
 class CategoryController(
     private val categoryService: CategoryServiceImpl,
-): CategoryApi {
+) : CategoryApi {
 
     override fun findAll(): List<CategoryResponse> = categoryService.findAll()
 

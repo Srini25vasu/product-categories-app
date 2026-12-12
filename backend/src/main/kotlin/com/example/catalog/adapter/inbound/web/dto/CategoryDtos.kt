@@ -1,6 +1,6 @@
-package com.example.catalog.adapter.`in`.web.dto
+package com.example.catalog.adapter.inbound.web.dto
 
-import com.example.catalog.adapter.out.persistence.repository.CategoryView
+import com.example.catalog.adapter.outbound.persistence.repository.CategoryView
 import com.example.catalog.application.domain.model.Category
 import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.NotBlank

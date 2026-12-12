@@ -1,13 +1,14 @@
 package com.example.catalog.application.domain.service
 
-import com.example.catalog.adapter.out.persistence.repository.ProductRepository
+import com.example.catalog.adapter.outbound.persistence.repository.ProductRepository
 import com.example.catalog.application.domain.model.Price
 import com.example.catalog.application.domain.model.Product
 import com.example.catalog.common.NotFoundException
-import com.example.catalog.adapter.`in`.web.dto.Money
-import com.example.catalog.adapter.`in`.web.dto.ProductRequest
-import com.example.catalog.adapter.`in`.web.dto.ProductResponse
-import com.example.catalog.adapter.`in`.web.dto.toResponse
+import com.example.catalog.adapter.inbound.web.dto.Money
+import com.example.catalog.adapter.inbound.web.dto.ProductRequest
+import com.example.catalog.adapter.inbound.web.dto.ProductResponse
+import com.example.catalog.adapter.inbound.web.dto.toResponse
+import com.example.catalog.application.port.inbound.ProductService
 import org.springframework.data.domain.Sort
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
@@ -22,7 +23,7 @@ class ProductServiceImpl(
     private val products: ProductRepository,
     private val categoryService: CategoryServiceImpl,
     private val priceCalculator: PriceCalculator,
-) {
+) : ProductService{
     /**
      * Lists products, optionally restricted to a category. With [includeSubcategories], products of
      * all categories below [categoryId] are included as well.
@@ -30,9 +31,9 @@ class ProductServiceImpl(
      * @param includeSubcategories Whether to include products from subcategories of the specified category
      * @return A list of product responses
      */
-    fun findAll(
-        categoryId: Long? = null,
-        includeSubcategories: Boolean = true,
+    override fun findAll(
+        categoryId: Long?,
+        includeSubcategories: Boolean,
     ): List<ProductResponse> {
         if (categoryId == null) return products.findAll(BY_NAME).map { it.toResponse() }
 
@@ -46,11 +47,11 @@ class ProductServiceImpl(
     }
 
     /** Returns one product by id, or throws [com.example.catalog.common.NotFoundException]. */
-    fun findById(id: Long): ProductResponse = getProduct(id).toResponse()
+    override fun findById(id: Long): ProductResponse = getProduct(id).toResponse()
 
     /** Creates a product and calculates/stores its EUR value from the submitted price. */
     @Transactional
-    fun create(request: ProductRequest): ProductResponse {
+    override fun create(request: ProductRequest): ProductResponse {
             val product =
               Product(
                 name = request.name.trim(),
@@ -63,7 +64,7 @@ class ProductServiceImpl(
 
     /** The euro price is only recalculated (with the current rate) if the amount or currency changed. */
     @Transactional
-    fun update(
+    override fun update(
       id: Long,
       request: ProductRequest,
     ): ProductResponse {
@@ -79,7 +80,7 @@ class ProductServiceImpl(
 
     /** Deletes a product by id, or throws [com.example.catalog.common.NotFoundException] if it does not exist. */
     @Transactional
-    fun delete(id: Long) = products.delete(getProduct(id))
+    override fun delete(id: Long) = products.delete(getProduct(id))
 
     /** Loads a product entity by id, or throws [com.example.catalog.common.NotFoundException]. */
     private fun getProduct(id: Long): Product =

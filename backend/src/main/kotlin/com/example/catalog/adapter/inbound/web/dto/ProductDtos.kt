@@ -1,4 +1,4 @@
-package com.example.catalog.adapter.`in`.web.dto
+package com.example.catalog.adapter.inbound.web.dto
 
 import com.example.catalog.application.domain.model.Product
 import io.swagger.v3.oas.annotations.media.Schema

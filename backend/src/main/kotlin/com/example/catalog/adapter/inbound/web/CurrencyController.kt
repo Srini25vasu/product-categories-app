@@ -1,11 +1,8 @@
-package com.example.catalog.adapter.`in`.web
+package com.example.catalog.adapter.inbound.web
 
-import com.example.catalog.adapter.`in`.web.api.CurrencyApi
+import com.example.catalog.adapter.inbound.web.api.CurrencyApi
 import com.example.catalog.application.domain.service.ExchangeRateProvider
-import io.swagger.v3.oas.annotations.Operation
-import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.tags.Tag
-import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 
@@ -19,7 +16,7 @@ data class CurrencyResponse(
 @Tag(name = "Currencies", description = "Currencies accepted for product prices")
 class CurrencyController(
     private val exchangeRates: ExchangeRateProvider,
-): CurrencyApi {
+) : CurrencyApi {
     override fun findAll(): List<CurrencyResponse> =
         exchangeRates
             .supportedCurrencies()

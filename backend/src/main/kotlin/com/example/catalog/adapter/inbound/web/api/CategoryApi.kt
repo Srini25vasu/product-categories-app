@@ -1,8 +1,8 @@
-package com.example.catalog.adapter.`in`.web.api
+package com.example.catalog.adapter.inbound.web.api
 
-import com.example.catalog.adapter.`in`.web.dto.CategoryRequest
-import com.example.catalog.adapter.`in`.web.dto.CategoryResponse
-import com.example.catalog.adapter.`in`.web.dto.CategoryTreeNode
+import com.example.catalog.adapter.inbound.web.dto.CategoryRequest
+import com.example.catalog.adapter.inbound.web.dto.CategoryResponse
+import com.example.catalog.adapter.inbound.web.dto.CategoryTreeNode
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import jakarta.validation.Valid
