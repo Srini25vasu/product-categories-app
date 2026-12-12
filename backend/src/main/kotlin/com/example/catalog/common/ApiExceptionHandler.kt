@@ -1,7 +1,7 @@
 package com.example.catalog.common
 
-import com.example.catalog.exchange.exception.ExchangeRateUnavailableException
-import com.example.catalog.exchange.exception.UnsupportedCurrencyException
+import com.example.catalog.common.exception.ExchangeRateUnavailableException
+import com.example.catalog.common.exception.UnsupportedCurrencyException
 import org.slf4j.LoggerFactory
 import org.springframework.http.HttpStatus
 import org.springframework.http.ProblemDetail

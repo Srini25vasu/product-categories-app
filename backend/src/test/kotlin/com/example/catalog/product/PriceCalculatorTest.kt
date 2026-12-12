@@ -1,8 +1,8 @@
 package com.example.catalog.product
 
-import com.example.catalog.exchange.ExchangeRate
-import com.example.catalog.exchange.ExchangeRateProvider
-import com.example.catalog.product.service.PriceCalculator
+import com.example.catalog.application.domain.service.ExchangeRate
+import com.example.catalog.application.domain.service.ExchangeRateProvider
+import com.example.catalog.application.domain.service.PriceCalculator
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
