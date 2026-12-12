@@ -58,8 +58,8 @@ class CategoryController(
     ) = categoryService.delete(id)
 
     override fun search(@RequestParam(required = false) searchStr: String?,
-                        @RequestParam page: Int,
-                        @RequestParam size: Int): ResponseEntity<PaginatedCategoryResponse> {
+                        @RequestParam(required = false, defaultValue = "0") page: Int,
+                        @RequestParam(required = false, defaultValue = "10") size: Int): ResponseEntity<PaginatedCategoryResponse> {
         val q = searchStr ?: ""
         val pageable = PageRequest.of(page, size)
         val categoriesList = categoryService.search(q, pageable)
