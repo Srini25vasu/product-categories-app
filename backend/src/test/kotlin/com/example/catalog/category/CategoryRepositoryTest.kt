@@ -1,7 +1,7 @@
 package com.example.catalog.category
 
-import com.example.catalog.category.entities.Category
-import com.example.catalog.category.repository.CategoryRepository
+import com.example.catalog.application.domain.model.Category
+import com.example.catalog.adapter.out.persistence.repository.CategoryRepository
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
