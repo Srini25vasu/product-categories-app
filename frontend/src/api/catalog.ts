@@ -17,6 +17,7 @@ export const categoryApi = {
   update: (id: number, category: CategoryRequest) =>
     request<Category>(`categories/${id}`, { method: 'PUT', body: jsonBody(category) }),
   delete: (id: number) => request<void>(`categories/${id}`, { method: 'DELETE' }),
+  search: (searchStr: string | undefined, page: number | undefined, size: number | undefined) => request<Category>(`categories/search?searchStr=${searchStr}&page=${page}&size=${size}`, { method: 'GET' })
 }
 
 export const productApi = {

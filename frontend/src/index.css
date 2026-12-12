@@ -102,6 +102,9 @@ a:hover {
   align-items: center;
   margin-bottom: 0.5rem;
 }
+.search {
+  max-width: 70px;
+}
 
 .content {
   grid-area: content;

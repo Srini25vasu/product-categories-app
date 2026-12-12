@@ -50,6 +50,7 @@ function Sidebar() {
     <>
       <div className="sidebar-header">
         <h2>Categories</h2>
+        <input placeholder='search' className='search'></input>
         <button type="button" className="secondary small" onClick={() => setCreating(true)}>
           + New
         </button>

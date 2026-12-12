@@ -11,6 +11,7 @@ const keys = {
   productList: (categoryId?: number) => ['products', 'list', categoryId ?? 'all'] as const,
   product: (id: number) => ['products', id] as const,
   currencies: ['currencies'] as const,
+  search:(searchStr?: string, page?: number, size?: number) => ['search', searchStr ?? "", page ?? "", size ?? ""] as const
 }
 
 export const useCategoryTree = () =>
@@ -24,6 +25,12 @@ export const useCategoryPath = (id: number | undefined) =>
     queryKey: keys.categoryPath(id ?? -1),
     queryFn: () => categoryApi.path(id!),
     enabled: id !== undefined,
+  })
+
+export const useCategorySearch = (searchStr: string | undefined, page: number | undefined, size: number | undefined) => 
+  useQuery({
+    queryKey: keys.search(searchStr, page, size),
+    queryFn: () => categoryApi.search(searchStr, page, size)    
   })
 
 export const useProducts = (categoryId?: number) =>
