@@ -4,6 +4,7 @@ import com.example.catalog.adapter.inbound.web.dto.CategoryRequest
 import com.example.catalog.adapter.inbound.web.dto.CategoryResponse
 import com.example.catalog.adapter.inbound.web.dto.CategoryTreeNode
 import com.example.catalog.application.domain.model.Category
+import org.springframework.data.domain.Pageable
 
 interface CatalogService {
     /**
@@ -29,4 +30,8 @@ interface CatalogService {
     fun delete(id: Long)
 
     fun getCategory(id: Long): Category
+
+    fun search(searchStr: String?, pageable: Pageable ): List<CategoryResponse>
+
+    fun countSearch(searchStr: String?): Int
 }

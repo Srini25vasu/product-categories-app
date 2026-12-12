@@ -1,6 +1,7 @@
 package com.example.catalog.adapter.outbound.persistence.repository
 
 import com.example.catalog.application.domain.model.Category
+import org.springframework.data.domain.Pageable
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 
@@ -38,6 +39,27 @@ interface CategoryRepository : JpaRepository<Category, Long> {
         """,
     )
     fun findSubtreeIds(id: Long): List<Long>
+
+    @Query(
+        nativeQuery = true,
+        value = """
+            SELECT id, name, parent_id AS parentId
+            FROM category
+            WHERE name ILIKE %:searchStr%
+            ORDER BY name
+        """
+    )
+    fun search(searchStr: String?, pageable: Pageable): List<CategoryView>
+
+    @Query(
+        nativeQuery = true,
+        value = """
+            SELECT COUNT(*)
+            FROM category
+            WHERE name ILIKE %:searchStr%
+        """
+    )
+    fun countSearch(searchStr: String?): Int
 }
 
 /** Read-only projection of a category row. */

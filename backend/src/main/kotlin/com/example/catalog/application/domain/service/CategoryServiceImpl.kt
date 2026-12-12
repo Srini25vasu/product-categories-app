@@ -11,6 +11,7 @@ import com.example.catalog.application.port.inbound.CatalogService
 import com.example.catalog.common.ConflictException
 import com.example.catalog.common.NotFoundException
 import org.springframework.dao.DataIntegrityViolationException
+import org.springframework.data.domain.Pageable
 import org.springframework.data.domain.Sort
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
@@ -110,6 +111,15 @@ class CategoryServiceImpl(
 
     /** Loads a category entity by id, or throws [com.example.catalog.common.NotFoundException]. */
     override fun getCategory(id: Long): Category = categories.findByIdOrNull(id) ?: throw categoryNotFound(id)
+
+    override fun search(searchStr: String?, pageable: Pageable): List<CategoryResponse> {
+        return categories.search(searchStr, pageable).map { it.toResponse() }
+    }
+
+    override fun countSearch(searchStr: String?): Int {
+        return categories.countSearch(searchStr)
+    }
+
 
     /** Prevents moving a category below itself or one of its descendants. */
     private fun ensureNotInSubtree(

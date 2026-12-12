@@ -12,6 +12,7 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+    show-sql: true
   flyway:
     # Schema lives in db/migration; db/seed adds demo data and is excluded in tests.
     locations: classpath:db/migration,classpath:db/seed

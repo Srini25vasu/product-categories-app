@@ -30,6 +30,14 @@ data class CategoryTreeNode(
     val children: List<CategoryTreeNode>,
 )
 
+@Schema(description = "A paginated list of categories")
+data class PaginatedCategoryResponse(
+    val data: List<CategoryResponse>,
+    val total: Int,
+    val page: Int,
+    val lastPage: Int
+)
+
 fun Category.toResponse() = CategoryResponse(id = checkNotNull(id), name = name, parentId = parent?.id)
 
 fun CategoryView.toResponse() = CategoryResponse(id = id, name = name, parentId = parentId)

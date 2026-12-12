@@ -3,6 +3,7 @@ package com.example.catalog.adapter.inbound.web.api
 import com.example.catalog.adapter.inbound.web.dto.CategoryRequest
 import com.example.catalog.adapter.inbound.web.dto.CategoryResponse
 import com.example.catalog.adapter.inbound.web.dto.CategoryTreeNode
+import com.example.catalog.adapter.inbound.web.dto.PaginatedCategoryResponse
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import jakarta.validation.Valid
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseStatus
 
 interface CategoryApi {
@@ -76,4 +78,12 @@ interface CategoryApi {
     fun delete(
         @PathVariable id: Long,
     )
+
+    @GetMapping("/search")
+    @Operation(summary = "Search categories by name", description = "Returns a paginated list of categories matching the search string.")
+    fun search(
+        @RequestParam searchStr: String?,
+        @RequestParam page: Int,
+        @RequestParam size: Int
+    ): ResponseEntity<PaginatedCategoryResponse>
 }

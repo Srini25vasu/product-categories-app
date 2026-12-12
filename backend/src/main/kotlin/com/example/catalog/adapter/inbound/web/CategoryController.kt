@@ -4,13 +4,16 @@ import com.example.catalog.adapter.inbound.web.api.CategoryApi
 import com.example.catalog.adapter.inbound.web.dto.CategoryRequest
 import com.example.catalog.adapter.inbound.web.dto.CategoryResponse
 import com.example.catalog.adapter.inbound.web.dto.CategoryTreeNode
+import com.example.catalog.adapter.inbound.web.dto.PaginatedCategoryResponse
 import com.example.catalog.application.domain.service.CategoryServiceImpl
 import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.validation.Valid
+import org.springframework.data.domain.PageRequest
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 
@@ -53,4 +56,21 @@ class CategoryController(
     override fun delete(
         @PathVariable id: Long,
     ) = categoryService.delete(id)
+
+    override fun search(@RequestParam(required = false) searchStr: String?,
+                        @RequestParam page: Int,
+                        @RequestParam size: Int): ResponseEntity<PaginatedCategoryResponse> {
+        val q = searchStr ?: ""
+        val pageable = PageRequest.of(page, size)
+        val categoriesList = categoryService.search(q, pageable)
+        val total = categoryService.countSearch(q)
+        val lastPage = if (total == 0) 0 else (total - 1) / size
+        val response = PaginatedCategoryResponse(
+            data = categoriesList,
+            total = total,
+            page = page,
+            lastPage = lastPage
+        )
+        return ResponseEntity.ok(response)
+    }
 }
