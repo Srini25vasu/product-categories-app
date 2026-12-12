@@ -14,8 +14,8 @@ class PriceCalculator(
     private val clock: Clock,
 ) {
     fun calculate(
-      amount: BigDecimal,
-      currency: String,
+        amount: BigDecimal,
+        currency: String,
     ): Price {
         val code = currency.uppercase()
         if (code == EUR) {

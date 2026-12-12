@@ -1,29 +1,29 @@
 package com.example.catalog.application.domain.service
 
-import com.example.catalog.adapter.outbound.persistence.repository.ProductRepository
-import com.example.catalog.application.domain.model.Price
-import com.example.catalog.application.domain.model.Product
-import com.example.catalog.common.NotFoundException
 import com.example.catalog.adapter.inbound.web.dto.Money
 import com.example.catalog.adapter.inbound.web.dto.ProductRequest
 import com.example.catalog.adapter.inbound.web.dto.ProductResponse
 import com.example.catalog.adapter.inbound.web.dto.toResponse
+import com.example.catalog.adapter.outbound.persistence.repository.ProductRepository
+import com.example.catalog.application.domain.model.Price
+import com.example.catalog.application.domain.model.Product
 import com.example.catalog.application.port.inbound.ProductService
+import com.example.catalog.common.NotFoundException
 import org.springframework.data.domain.Sort
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
-@Service
-@Transactional(readOnly = true)
 /**
  * Application service for product CRUD and price-conversion-aware updates.
  */
+@Service
+@Transactional(readOnly = true)
 class ProductServiceImpl(
     private val products: ProductRepository,
     private val categoryService: CategoryServiceImpl,
     private val priceCalculator: PriceCalculator,
-) : ProductService{
+) : ProductService {
     /**
      * Lists products, optionally restricted to a category. With [includeSubcategories], products of
      * all categories below [categoryId] are included as well.
@@ -52,21 +52,21 @@ class ProductServiceImpl(
     /** Creates a product and calculates/stores its EUR value from the submitted price. */
     @Transactional
     override fun create(request: ProductRequest): ProductResponse {
-            val product =
-              Product(
+        val product =
+            Product(
                 name = request.name.trim(),
                 description = request.description?.trim(),
                 category = categoryService.getCategory(request.categoryId),
                 price = priceCalculator.calculate(request.price.amount, request.price.currency),
-              )
+            )
         return products.save(product).toResponse()
     }
 
     /** The euro price is only recalculated (with the current rate) if the amount or currency changed. */
     @Transactional
     override fun update(
-      id: Long,
-      request: ProductRequest,
+        id: Long,
+        request: ProductRequest,
     ): ProductResponse {
         val product = getProduct(id)
         product.name = request.name.trim()

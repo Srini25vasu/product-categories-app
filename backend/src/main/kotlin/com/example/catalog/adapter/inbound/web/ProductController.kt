@@ -21,7 +21,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 class ProductController(
     private val productService: ProductServiceImpl,
 ) : ProductApi {
-
     override fun findAll(
         @Parameter(description = "Only return products in this category")
         @RequestParam(required = false)
@@ -32,11 +31,11 @@ class ProductController(
     ): List<ProductResponse> = productService.findAll(categoryId, includeSubcategories)
 
     override fun findById(
-      @PathVariable id: Long,
+        @PathVariable id: Long,
     ): ProductResponse = productService.findById(id)
 
     override fun create(
-      @Valid @RequestBody request: ProductRequest,
+        @Valid @RequestBody request: ProductRequest,
     ): ResponseEntity<ProductResponse> {
         val created = productService.create(request)
         val location =
@@ -49,11 +48,11 @@ class ProductController(
     }
 
     override fun update(
-      @PathVariable id: Long,
-      @Valid @RequestBody request: ProductRequest,
+        @PathVariable id: Long,
+        @Valid @RequestBody request: ProductRequest,
     ): ProductResponse = productService.update(id, request)
 
     override fun delete(
-      @PathVariable id: Long,
+        @PathVariable id: Long,
     ) = productService.delete(id)
 }

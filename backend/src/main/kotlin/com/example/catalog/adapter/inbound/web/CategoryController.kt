@@ -20,21 +20,20 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 class CategoryController(
     private val categoryService: CategoryServiceImpl,
 ) : CategoryApi {
-
     override fun findAll(): List<CategoryResponse> = categoryService.findAll()
 
     override fun getTree(): List<CategoryTreeNode> = categoryService.getTree()
 
     override fun findById(
-      @PathVariable id: Long,
+        @PathVariable id: Long,
     ): CategoryResponse = categoryService.findById(id)
 
     override fun getPath(
-      @PathVariable id: Long,
+        @PathVariable id: Long,
     ): List<CategoryResponse> = categoryService.getPath(id)
 
     override fun create(
-      @Valid @RequestBody request: CategoryRequest,
+        @Valid @RequestBody request: CategoryRequest,
     ): ResponseEntity<CategoryResponse> {
         val created = categoryService.create(request)
         val location =
@@ -47,11 +46,11 @@ class CategoryController(
     }
 
     override fun update(
-      @PathVariable id: Long,
-      @Valid @RequestBody request: CategoryRequest,
+        @PathVariable id: Long,
+        @Valid @RequestBody request: CategoryRequest,
     ): CategoryResponse = categoryService.update(id, request)
 
     override fun delete(
-      @PathVariable id: Long,
+        @PathVariable id: Long,
     ) = categoryService.delete(id)
 }

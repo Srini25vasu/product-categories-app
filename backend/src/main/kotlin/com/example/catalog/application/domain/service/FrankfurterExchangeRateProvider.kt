@@ -1,8 +1,8 @@
 package com.example.catalog.application.domain.service
 
-import com.example.catalog.config.ExchangeRateProperties
 import com.example.catalog.common.exception.ExchangeRateUnavailableException
 import com.example.catalog.common.exception.UnsupportedCurrencyException
+import com.example.catalog.config.ExchangeRateProperties
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Component
@@ -16,8 +16,8 @@ import java.time.LocalDate
 @Component
 @ConditionalOnProperty(name = ["catalog.exchange.provider"], havingValue = "frankfurter", matchIfMissing = true)
 class FrankfurterExchangeRateProvider(
-  restClientBuilder: RestClient.Builder,
-  properties: ExchangeRateProperties,
+    restClientBuilder: RestClient.Builder,
+    properties: ExchangeRateProperties,
 ) : ExchangeRateProvider {
     private val restClient = restClientBuilder.baseUrl(properties.frankfurter.baseUrl).build()
 
@@ -53,7 +53,7 @@ class FrankfurterExchangeRateProvider(
         }
 
     private data class LatestRatesResponse(
-      val date: LocalDate,
-      val rates: Map<String, BigDecimal>,
+        val date: LocalDate,
+        val rates: Map<String, BigDecimal>,
     )
 }

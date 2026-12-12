@@ -1,8 +1,8 @@
 package com.example.catalog.application.domain.service
 
-import com.example.catalog.config.ExchangeRateProperties
 import com.example.catalog.common.exception.ExchangeRateUnavailableException
 import com.example.catalog.common.exception.UnsupportedCurrencyException
+import com.example.catalog.config.ExchangeRateProperties
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.http.HttpStatusCode
 import org.springframework.stereotype.Component
@@ -22,8 +22,8 @@ import java.time.LocalDate
 @Component
 @ConditionalOnProperty(name = ["catalog.exchange.provider"], havingValue = "fixer")
 class FixerExchangeRateProvider(
-  restClientBuilder: RestClient.Builder,
-  properties: ExchangeRateProperties,
+    restClientBuilder: RestClient.Builder,
+    properties: ExchangeRateProperties,
 ) : ExchangeRateProvider {
     private val apiKey = properties.fixer.apiKey
     private val restClient = restClientBuilder.baseUrl(properties.fixer.baseUrl).build()
@@ -70,11 +70,11 @@ class FixerExchangeRateProvider(
     }
 
     private data class FixerResponse(
-      val success: Boolean,
-      val date: LocalDate? = null,
-      val rates: Map<String, BigDecimal>? = null,
-      val symbols: Map<String, String>? = null,
-      val error: FixerError? = null,
+        val success: Boolean,
+        val date: LocalDate? = null,
+        val rates: Map<String, BigDecimal>? = null,
+        val symbols: Map<String, String>? = null,
+        val error: FixerError? = null,
     )
 
     private data class FixerError(

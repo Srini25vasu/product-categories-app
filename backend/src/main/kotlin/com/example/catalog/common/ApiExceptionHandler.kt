@@ -3,9 +3,9 @@ package com.example.catalog.common
 import com.example.catalog.common.exception.ExchangeRateUnavailableException
 import com.example.catalog.common.exception.UnsupportedCurrencyException
 import org.slf4j.LoggerFactory
+import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ProblemDetail
-import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
@@ -18,12 +18,10 @@ class ApiExceptionHandler {
     private val log = LoggerFactory.getLogger(javaClass)
 
     @ExceptionHandler(NotFoundException::class)
-    fun handleNotFound(ex: NotFoundException): ProblemDetail =
-        errorResponse(HttpStatus.NOT_FOUND, ex.message)
+    fun handleNotFound(ex: NotFoundException): ProblemDetail = errorResponse(HttpStatus.NOT_FOUND, ex.message)
 
     @ExceptionHandler(ConflictException::class)
-    fun handleConflict(ex: ConflictException): ProblemDetail =
-        errorResponse(HttpStatus.CONFLICT, ex.message)
+    fun handleConflict(ex: ConflictException): ProblemDetail = errorResponse(HttpStatus.CONFLICT, ex.message)
 
     @ExceptionHandler(UnsupportedCurrencyException::class)
     fun handleUnsupportedCurrency(ex: UnsupportedCurrencyException): ProblemDetail =

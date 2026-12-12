@@ -1,12 +1,13 @@
 package com.example.catalog.application.domain.service
 
-import com.example.catalog.adapter.outbound.persistence.repository.CategoryRepository
-import com.example.catalog.adapter.outbound.persistence.repository.ProductRepository
-import com.example.catalog.application.domain.model.Category
 import com.example.catalog.adapter.inbound.web.dto.CategoryRequest
 import com.example.catalog.adapter.inbound.web.dto.CategoryResponse
 import com.example.catalog.adapter.inbound.web.dto.CategoryTreeNode
 import com.example.catalog.adapter.inbound.web.dto.toResponse
+import com.example.catalog.adapter.outbound.persistence.repository.CategoryRepository
+import com.example.catalog.adapter.outbound.persistence.repository.ProductRepository
+import com.example.catalog.application.domain.model.Category
+import com.example.catalog.application.port.inbound.CatalogService
 import com.example.catalog.common.ConflictException
 import com.example.catalog.common.NotFoundException
 import org.springframework.dao.DataIntegrityViolationException
@@ -15,16 +16,15 @@ import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import kotlin.collections.orEmpty
-import com.example.catalog.application.port.inbound.CatalogService
 
-@Service
-@Transactional(readOnly = true)
 /**
  * Application service for category CRUD plus Categories tree-oriented operations.
  */
+@Service
+@Transactional(readOnly = true)
 class CategoryServiceImpl(
-  private val categories: CategoryRepository,
-  private val products: ProductRepository,
+    private val categories: CategoryRepository,
+    private val products: ProductRepository,
 ) : CatalogService {
     /**
      * Returns all categories sorted alphabetically.
@@ -45,7 +45,7 @@ class CategoryServiceImpl(
 
         fun subtree(parentId: Long?): List<CategoryTreeNode> =
             childrenByParentId[parentId].orEmpty().map { category ->
-              CategoryTreeNode(id = checkNotNull(category.id), name = category.name, children = subtree(category.id))
+                CategoryTreeNode(id = checkNotNull(category.id), name = category.name, children = subtree(category.id))
             }
 
         return subtree(parentId = null)
@@ -62,7 +62,8 @@ class CategoryServiceImpl(
             .map { it.toResponse() }
 
     /** Ids of the category with the given [id] and all its descendants. */
-    override fun getSubtreeIds(id: Long): List<Long> = categories.findSubtreeIds(id).ifEmpty { throw categoryNotFound(id) }
+    override fun getSubtreeIds(id: Long): List<Long> =
+        categories.findSubtreeIds(id).ifEmpty { throw categoryNotFound(id) }
 
     /** @param request The category request containing the name and optional parent ID
      * @return The created category response
@@ -77,8 +78,8 @@ class CategoryServiceImpl(
     /** Renames a category and/or moves it under a new parent (without creating cycles). */
     @Transactional
     override fun update(
-      id: Long,
-      request: CategoryRequest,
+        id: Long,
+        request: CategoryRequest,
     ): CategoryResponse {
         val category = getCategory(id)
         val newParent = request.parentId?.let { getCategory(it) }

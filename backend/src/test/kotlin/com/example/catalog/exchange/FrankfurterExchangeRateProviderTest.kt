@@ -2,9 +2,9 @@ package com.example.catalog.exchange
 
 import com.example.catalog.application.domain.service.ExchangeRate
 import com.example.catalog.application.domain.service.FrankfurterExchangeRateProvider
-import com.example.catalog.config.ExchangeRateProperties
 import com.example.catalog.common.exception.ExchangeRateUnavailableException
 import com.example.catalog.common.exception.UnsupportedCurrencyException
+import com.example.catalog.config.ExchangeRateProperties
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.springframework.http.HttpStatus

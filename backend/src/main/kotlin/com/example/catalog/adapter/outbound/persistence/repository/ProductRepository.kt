@@ -8,7 +8,7 @@ interface ProductRepository : JpaRepository<Product, Long> {
     fun existsByCategoryId(categoryId: Long): Boolean
 
     fun findAllByCategoryIdIn(
-      categoryIds: Collection<Long>,
-      sort: Sort,
+        categoryIds: Collection<Long>,
+        sort: Sort,
     ): List<Product>
 }

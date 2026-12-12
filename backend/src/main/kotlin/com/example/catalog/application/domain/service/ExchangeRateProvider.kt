@@ -18,10 +18,9 @@ interface ExchangeRateProvider {
     /** ISO 4217 currency codes supported by the provider, mapped to their display names. */
     fun supportedCurrencies(): Map<String, String>
 }
+
 data class ExchangeRate(
     val currency: String,
     val unitsPerEuro: BigDecimal,
     val date: LocalDate,
 )
-
-

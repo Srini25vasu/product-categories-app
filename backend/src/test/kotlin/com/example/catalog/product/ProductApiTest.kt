@@ -1,11 +1,11 @@
 package com.example.catalog.product
 
-import com.example.catalog.createAndGetId
-import com.example.catalog.createCategory
 import com.example.catalog.application.domain.service.ExchangeRate
 import com.example.catalog.application.domain.service.ExchangeRateProvider
 import com.example.catalog.common.exception.ExchangeRateUnavailableException
 import com.example.catalog.common.exception.UnsupportedCurrencyException
+import com.example.catalog.createAndGetId
+import com.example.catalog.createCategory
 import com.ninjasquad.springmockk.MockkBean
 import io.mockk.every
 import io.mockk.verify
